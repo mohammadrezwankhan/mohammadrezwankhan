@@ -36,12 +36,19 @@ jobs:
 
       - name: Check README links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         with:
           args: >-
             --verbose
             --no-progress
-            --exclude '^https://fr\.linkedin\.com/.*'
-            --exclude '^https://www\.linkedin\.com/in/mohammadrezwankhan/?$'
+            --max-concurrency 8
+            --host-concurrency 2
+            --host-request-interval 1s
+            --max-retries 5
+            --retry-wait-time 3
+            --exclude '^https://fr\\.linkedin\\.com/.*'
+            --exclude '^https://www\\.linkedin\\.com/in/mohammadrezwankhan/?$'
             README.md
           fail: true
 
@@ -68,7 +75,7 @@ jobs:
               "- Fix it in a small pull request.",
               "",
               "This workflow is designed to create real maintenance prompts, not empty contribution noise."
-            ].join("\n");
+            ].join("\\n");
 
             const existing = await github.rest.issues.listForRepo({
               owner: context.repo.owner,
