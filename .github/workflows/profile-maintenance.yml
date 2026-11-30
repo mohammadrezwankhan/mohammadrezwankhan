@@ -75,7 +75,7 @@ jobs:
               "- Fix it in a small pull request.",
               "",
               "This workflow is designed to create real maintenance prompts, not empty contribution noise."
-            ].join("\\n");
+            ].join("\n");
 
             const existing = await github.rest.issues.listForRepo({
               owner: context.repo.owner,
