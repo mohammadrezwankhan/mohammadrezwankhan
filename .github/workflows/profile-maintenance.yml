@@ -47,8 +47,8 @@ jobs:
             --host-request-interval 1s
             --max-retries 5
             --retry-wait-time 3
-            --exclude '^https://fr\\.linkedin\\.com/.*'
-            --exclude '^https://www\\.linkedin\\.com/in/mohammadrezwankhan/?$'
+            --exclude '^https://fr\.linkedin\.com/in/mohammadrezwankhan/?$'
+            --exclude '^https://www\.linkedin\.com/in/mohammadrezwankhan/?$'
             README.md
           fail: true
 
