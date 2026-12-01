@@ -47,7 +47,53 @@ jobs:
             --host-request-interval 1s
             --max-retries 5
             --retry-wait-time 3
-            --exclude '^https://fr\.linkedin\.com/.*'
+            --exclude '^https://fr\.linkedin\.com/in/mohammadrezwankhan/?
+            --exclude '^https://www\.linkedin\.com/in/mohammadrezwankhan/?$'
+            README.md
+          fail: true
+
+  notify:
+    name: Create maintenance issue
+    needs: link_check
+    if: ${{ always() && github.event_name == 'schedule' && needs.link_check.result == 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Create maintenance issue on failure
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const title = "Profile maintenance: broken README link detected";
+            const body = [
+              "The scheduled profile maintenance workflow found a broken or unreachable link in `README.md`.",
+              "",
+              "Suggested next step:",
+              "- Open the failed workflow run.",
+              "- Identify the broken link.",
+              "- Fix it in a small pull request.",
+              "",
+              "This workflow is designed to create real maintenance prompts, not empty contribution noise."
+            ].join("\n");
+
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              labels: "profile-maintenance"
+            });
+
+            if (!existing.data.some(issue => issue.title === title)) {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: ["profile-maintenance"]
+              });
+            }
+
             --exclude '^https://www\.linkedin\.com/in/mohammadrezwankhan/?$'
             README.md
           fail: true
