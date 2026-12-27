@@ -60,9 +60,6 @@ My contribution corrected the advisory's machine-readable CVSS 4.0 metadata.
 
 These submissions remain open as of 12 November 2026:
 
-- [awesome-power-analysis #1](https://github.com/anderson-optimization/awesome-power-analysis/pull/1)
-- [awesome-MATLAB #48](https://github.com/mikecroucher/awesome-MATLAB/pull/48)
-- [awesome-battery-data #2](https://github.com/pauljgasper/awesome-battery-data/pull/2)
 
 </details>
 
