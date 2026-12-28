@@ -19,7 +19,6 @@ This supports a contribution to advisory metadata. It does not establish discove
 | [Flowsint #217](https://github.com/reconurge/flowsint/pull/217) | 2026-08-25 07:31:56 | [`5548403`](https://github.com/reconurge/flowsint/commit/554840386f89c003bbe960da0387490b01fcb826) | Recognize one leading `@` in imported usernames while preserving normalization and hash exclusions. |
 | [EMHASS #1039](https://github.com/davidusb-geek/emhass/pull/1039) | 2026-08-01 13:50:06 | [`57f9175`](https://github.com/davidusb-geek/emhass/commit/57f9175bf7d72be82aab31bfe40dfa8b5b5d4427) | Add the heat-topology guide and connect thermal documentation. |
 
-Each PR's authenticated metadata identifies `mohammadrezwankhan` as author and reports `merged: true`. Three resource-list submissions remained open: [awesome-power-analysis #1](https://github.com/anderson-optimization/awesome-power-analysis/pull/1), [awesome-MATLAB #48](https://github.com/mikecroucher/awesome-MATLAB/pull/48), and [awesome-battery-data #2](https://github.com/pauljgasper/awesome-battery-data/pull/2). Open submissions are presented separately.
 
 ## Other consistency corrections
 
