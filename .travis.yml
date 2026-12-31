@@ -1,0 +1,32 @@
+# Fallback-only CI: never runs on push/PR while GitHub Actions is primary.
+# Executes ONLY when an agent explicitly triggers Travis API v3 (type = api).
+if: type = api
+
+os: linux
+dist: jammy
+language: python
+python:
+  - "3.11"
+
+cache: pip
+
+env:
+  global:
+    - PIP_DISABLE_PIP_VERSION_CHECK=1
+    - PYTHONDONTWRITEBYTECODE=1
+
+install:
+  - |
+    if [ -f pyproject.toml ]; then
+      pip install -e ".[dev]" || pip install -e .
+    elif [ -f requirements.txt ]; then
+      pip install -r requirements.txt
+    fi
+  - pip install pytest ruff
+
+script:
+  - ruff check .
+  - pytest -q
+
+notifications:
+  email: false
