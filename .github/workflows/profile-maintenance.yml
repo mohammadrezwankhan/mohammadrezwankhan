@@ -49,6 +49,7 @@ jobs:
             --retry-wait-time 3
             --exclude '^https://fr\.linkedin\.com/in/mohammadrezwankhan/?$'
             --exclude '^https://www\.linkedin\.com/in/mohammadrezwankhan/?$'
+            --exclude '^https://orcid\.org/0000-0002-1532-0598/?$'
             README.md
           fail: true
 
