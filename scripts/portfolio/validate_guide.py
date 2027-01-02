@@ -2,7 +2,20 @@
 import json
 import pathlib
 import re
-import xml.etree.ElementTree as ET
+from xml.parsers import expat  # nosemgrep: python.lang.security.use-defused-xml.use-defused-xml
+
+
+def reject_doctype(
+    _name: str, _system_id: str | None, _public_id: str | None, _internal_subset: int
+) -> None:
+    raise ValueError("SVG documents must not contain a DTD or entity declarations")
+
+
+def validate_svg(path: pathlib.Path) -> None:
+    parser = expat.ParserCreate()
+    parser.StartDoctypeDeclHandler = reject_doctype
+    parser.SetParamEntityParsing(expat.XML_PARAM_ENTITY_PARSING_NEVER)
+    parser.Parse(path.read_bytes(), True)
 from urllib.parse import quote
 root=pathlib.Path(__file__).resolve().parents[2]
 directory=root/'docs/portfolio'
@@ -17,7 +30,7 @@ for lesson in config['lessons']:
         candidate=root/source
         assert candidate.resolve().is_relative_to(root.resolve()), 'Source path escapes repository'
         assert candidate.exists(), 'Missing source: '+source
-ET.parse(root/'assets/portfolio/hero-25d.svg')
+validate_svg(root/'assets/portfolio/hero-25d.svg')
 page=(directory/'index.html').read_text(encoding='utf-8')
 embedded=re.search(r'<script type="application/json" id="workspaceData">(.*?)</script>',page,re.S)
 assert embedded and json.loads(embedded.group(1))==config, 'Guide and canonical JSON disagree'
